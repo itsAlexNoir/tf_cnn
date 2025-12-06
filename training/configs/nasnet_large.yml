@@ -1,0 +1,10 @@
+MODEL: 'nasnet_large'
+DATASET_PATH: '/mnt/data/POCs/ecollection_nas/corpus/10_prods/32x32'
+PRETRAINED_MODEL:
+BATCH_SIZE: 128
+EPOCHS: 310
+LR: 0.01
+MOMENTUM: 0.0
+TOVARNET_ENABLED: False
+
+STDOUT_FILE: nasnet_large_out
