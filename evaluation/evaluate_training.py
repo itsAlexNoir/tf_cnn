@@ -1,3 +1,9 @@
+"""
+Evaluation script for trained models.
+
+This script evaluates trained models on a test dataset and logs the results.
+"""
+
 import os
 import sys
 from glob import glob
@@ -43,6 +49,16 @@ def main(argv):
 
 
 def evaluate(res_folder, data_ds):
+    """
+    Evaluate a trained model.
+
+    Args:
+        res_folder: Path to the folder containing the trained model.
+        data_ds: Test dataset for evaluation.
+
+    Returns:
+        None. Logs evaluation metrics.
+    """
     # Load model
     logging.info('Loading model...')
     model_path = os.path.join(res_folder, 'saved_model/saved')

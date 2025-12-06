@@ -1,3 +1,9 @@
+"""
+I/O utilities for configuration and logging.
+
+This module provides functions to handle configuration files, logging, and other input/output operations.
+"""
+
 import os
 from tensorflow.keras.utils import plot_model
 import numpy as np
@@ -117,7 +123,15 @@ def get_scientific_yaml_loader():
 
 
 def cfg_from_file(filename):
-    """Load a config file and merge it into the default options."""
+    """
+    Load a configuration file and merge it into the default options.
+
+    Args:
+        filename: Path to the configuration file (YAML or JSON).
+
+    Returns:
+        None. Updates the global configuration dictionary.
+    """
     ext = os.path.splitext(filename)[1]
     if ext == ".yml":
         loader = get_scientific_yaml_loader()
@@ -149,6 +163,16 @@ def load_stats(source_path):
 
 
 def initialise_logging(output_path, logname):
+    """
+    Initialize logging to a file.
+
+    Args:
+        output_path: Directory to save the log file.
+        logname: Base name for the log file.
+
+    Returns:
+        None. Sets up logging handlers.
+    """
     # Create logger
     logger = logging.getLogger()
     # logger.setLevel(logging.DEBUG)

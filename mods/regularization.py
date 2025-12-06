@@ -1,3 +1,9 @@
+"""
+Custom regularization techniques for neural networks.
+
+This module provides implementations of neural survival regularization and other custom regularization methods.
+"""
+
 import tensorflow as tf
 from tensorflow.keras.regularizers import l2
 
@@ -45,6 +51,18 @@ class NeuralSurvival_L2_lRegularization(tf.keras.regularizers.Regularizer):
 
 
 def estimate_survival_l2_losses(model, wd=0.0, strength=0.0, threshold=0.0):
+    """
+    Estimate L2 and neural survival losses for a model.
+
+    Args:
+        model: TensorFlow/Keras model.
+        wd: L2 regularization weight decay.
+        strength: Neural survival regularization strength.
+        threshold: Neural survival threshold.
+
+    Returns:
+        Tuple of L2 loss and neural survival loss.
+    """
     # Define regularizers
     myl2 = l2(wd)
     NS = NeuralSurvivalRegularization(survival_strength=strength, survival_threshold=threshold)

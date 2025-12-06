@@ -1,3 +1,9 @@
+"""
+Script to create TFRecord files from HDF5 datasets.
+
+This script reads an HDF5 dataset, splits it into training, validation, and test sets, and saves them as TFRecord files.
+"""
+
 import os
 import sys
 import tensorflow as tf
@@ -15,7 +21,14 @@ def define_app_flags():
 
 
 def main(argv):
+    """
+    Main entry point for the TFRecord creation script.
 
+    Args:
+        argv: Command-line arguments passed to the script.
+
+    This function reads the dataset, splits it, and saves the splits as TFRecord files.
+    """
     logging.info('-' * 80)
     logging.info(' ' * 20 + 'Create tfRecord from HDF5' + ' ' * 20)
     logging.info('-' * 80 + '\n')

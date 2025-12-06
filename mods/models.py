@@ -1,3 +1,9 @@
+"""
+Model definitions and utilities.
+
+This module provides functions to create various CNN architectures, including pre-trained Keras models and custom implementations.
+"""
+
 import tensorflow as tf
 import logging
 import tensorflow.keras.applications as keras_apps
@@ -42,6 +48,15 @@ implemented_models = ["noirnetv1", "resnetv1", "resnetv2"]
 
 
 def add_regularization_keras_app(model, regularizer=tf.keras.regularizers.l2(1e-4)):
+    """Add regularization to Keras application model layers.
+
+    Args:
+        model: The Keras model to which regularization will be added.
+        regularizer: The regularizer instance (e.g., L2 regularization).
+
+    Returns:
+        The Keras model with regularization applied to its layers.
+    """
     if not isinstance(regularizer, tf.keras.regularizers.Regularizer):
         print("Regularizer must be a subclass of tf.keras.regularizers.Regularizer")
         return model
@@ -56,6 +71,21 @@ def add_regularization_keras_app(model, regularizer=tf.keras.regularizers.l2(1e-
 
 def create_keras_app_model(architecture, pretrained_model=None, num_classes=None, input_shape=None,
                            image_data_format='channels_first', weight_decay=0.0, dropout_rate=0.0):
+    """
+    Create a Keras application model.
+
+    Args:
+        architecture: Model architecture configuration.
+        pretrained_model: Path to pre-trained weights.
+        num_classes: Number of output classes.
+        input_shape: Shape of the input tensor.
+        image_data_format: Data format ('channels_first' or 'channels_last').
+        weight_decay: L2 regularization strength.
+        dropout_rate: Dropout rate.
+
+    Returns:
+        A compiled Keras model.
+    """
     if num_classes is None or num_classes == 0:
         raise AssertionError("The model must have a non-zero or not None "
                              "number of classes.")
@@ -96,6 +126,24 @@ def create_resnet_model(version='v2', num_classes=None, input_shape=None,
                         weight_decay=0.0, dropout_rate=0.0,
                         survival_strength=0.0, survival_threshold=0.0,
                         pretrained_model=None):
+    """
+    Create a ResNet model.
+
+    Args:
+        version: ResNet version ('v1' or 'v2').
+        num_classes: Number of output classes.
+        input_shape: Shape of the input tensor.
+        image_data_format: Data format ('channels_first' or 'channels_last').
+        depth: Depth of the ResNet model.
+        weight_decay: L2 regularization strength.
+        dropout_rate: Dropout rate.
+        survival_strength: Survival strength for stochastic depth.
+        survival_threshold: Survival threshold for stochastic depth.
+        pretrained_model: Path to pre-trained weights.
+
+    Returns:
+        A ResNet model instance.
+    """
     if num_classes is None or num_classes == 0:
         raise AssertionError("The model must have a non-zero or not None "
                              "number of classes.")
@@ -138,6 +186,23 @@ def create_noirnet_model(num_classes=None, input_shape=None,
                          image_data_format='channels_first', num_blocks=15,
                          num_filters=36, weight_decay=0.0, dropout_rate=0.0,
                          version=1, pretrained_model=None):
+    """
+    Create a NoirNet model.
+
+    Args:
+        num_classes: Number of output classes.
+        input_shape: Shape of the input tensor.
+        image_data_format: Data format ('channels_first' or 'channels_last').
+        num_blocks: Number of blocks in the NoirNet architecture.
+        num_filters: Number of filters in the convolutional layers.
+        weight_decay: L2 regularization strength.
+        dropout_rate: Dropout rate.
+        version: NoirNet version (currently only version 1 is supported).
+        pretrained_model: Path to pre-trained weights.
+
+    Returns:
+        A NoirNet model instance.
+    """
     if num_classes is None or num_classes == 0:
         raise AssertionError("The model must have a non-zero or not None "
                              "number of classes.")

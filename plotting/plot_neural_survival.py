@@ -1,3 +1,9 @@
+"""
+Script for plotting neural survival analysis.
+
+This script generates plots to analyze the survival of neural network weights and filters during training.
+"""
+
 import os
 import tensorflow as tf
 import numpy as np
@@ -23,6 +29,17 @@ def define_app_flags():
 
 
 def get_weight_survival(model, output_folder, save_data=False):
+    """
+    Plot the survival of weights in a model.
+
+    Args:
+        model: Trained TensorFlow/Keras model.
+        output_folder: Directory to save the plots.
+        save_data: Whether to save the survival data to disk.
+
+    Returns:
+        None. Saves the plot and optionally the data.
+    """
     # Check out what is the total number of layers
     num_layers = len(model.layers)
     num_total_weights = np.sum([mod.weights[0].numpy().size for mod in model.layers if 'conv' in mod.name])
@@ -54,6 +71,19 @@ def get_weight_survival(model, output_folder, save_data=False):
 
 
 def get_filter_survival_by_layers(model, layers_of_interset, output_folder, tau=None, colors=None):
+    """
+    Plot the survival of filters by layers in a model.
+
+    Args:
+        model: Trained TensorFlow/Keras model.
+        layers_of_interset: List of layer names of interest.
+        output_folder: Directory to save the plots.
+        tau: Threshold value for plotting.
+        colors: List of colors for the plot lines.
+
+    Returns:
+        None. Saves the plot.
+    """
     output_layers = os.path.join(output_folder, 'layers_of_interest')
     if not os.path.exists(output_layers):
         os.makedirs(output_layers)
@@ -94,6 +124,19 @@ def get_filter_survival_by_layers(model, layers_of_interset, output_folder, tau=
 
 
 def get_filter_survival(model, output_folder, save_data=False, tau=None, colors=None):
+    """
+    Plot the survival of filters in a model.
+
+    Args:
+        model: Trained TensorFlow/Keras model.
+        output_folder: Directory to save the plots.
+        save_data: Whether to save the survival data to disk.
+        tau: Threshold value for plotting.
+        colors: List of colors for the plot lines.
+
+    Returns:
+        None. Saves the plot and optionally the data.
+    """
     # Check out what is the total number of layers
     num_layers = len(model.layers)
     logging.info('Total number of layers: {}'.format(num_layers))

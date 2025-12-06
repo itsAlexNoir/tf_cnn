@@ -1,3 +1,9 @@
+"""
+Custom NoirNet architecture implementation.
+
+This module defines the NoirNetV1 architecture and its building blocks, including factorized reduction layers and normal blocks.
+"""
+
 import os
 
 import tensorflow as tf
@@ -5,6 +11,17 @@ import tensorflow.keras.layers as layers
 
 
 class FactorizedReduxLayer(tf.keras.layers.Layer):
+    """
+    Custom layer for factorized reduction.
+
+    This layer reduces the spatial dimensions of the input tensor while preserving information.
+
+    Args:
+        out_filters: Number of output filters.
+        stride: Stride for the convolution.
+        bn_axis: Axis for batch normalization.
+        layer_name: Name of the layer.
+    """
     def __init__(self, out_filters, stride, bn_axis, layer_name='FacReduxLayer'):
         super().__init__(name=layer_name)
         self.out_filters = out_filters
@@ -51,6 +68,17 @@ class FactorizedReduxLayer(tf.keras.layers.Layer):
 
 
 class CalibratingLayer(tf.keras.layers.Layer):
+    """
+    Custom layer for calibrating feature maps.
+
+    This layer ensures that two input feature maps have the same shape by applying
+    factorized reduction or convolution as needed.
+
+    Args:
+        out_filters: Number of output filters.
+        bn_axis: Axis for batch normalization.
+        layer_name: Name of the layer.
+    """
     def __init__(self, out_filters, bn_axis, layer_name='CalibLayer'):
         super().__init__(name=layer_name)
         self.out_filters = out_filters
@@ -85,6 +113,17 @@ class CalibratingLayer(tf.keras.layers.Layer):
 
 
 class IdentityOp(tf.keras.layers.Layer):
+    """
+    Custom identity operation layer.
+
+    This layer applies a 1x1 convolution, batch normalization, and ReLU activation
+    to the input tensor if the number of channels does not match the desired output.
+
+    Args:
+        out_filters: Number of output filters.
+        bn_axis: Axis for batch normalization.
+        layer_name: Name of the layer.
+    """
     def __init__(self, out_filters, bn_axis, layer_name='IdentityOp'):
         super().__init__(name=layer_name)
         self.out_filters = out_filters
@@ -103,6 +142,17 @@ class IdentityOp(tf.keras.layers.Layer):
 
 
 class NormalBlock(tf.keras.layers.Layer):
+    """
+    Normal block for NoirNet.
+
+    This block consists of separable convolutions, batch normalization, ReLU activation,
+    and skip connections.
+
+    Args:
+        out_filters: Number of output filters.
+        bn_axis: Axis for batch normalization.
+        layer_id: Identifier for the layer.
+    """
     def __init__(self, out_filters, bn_axis, layer_id, **kwargs):
         super().__init__(**kwargs)
 
@@ -167,6 +217,17 @@ class NormalBlock(tf.keras.layers.Layer):
 
 
 class ReduxBlock(tf.keras.layers.Layer):
+    """
+    Reduction block for NoirNet.
+
+    This block is used to reduce the spatial dimensions of the input tensor and
+    consists of factorized reduction layers, separable convolutions, and skip connections.
+
+    Args:
+        out_filters: Number of output filters.
+        bn_axis: Axis for batch normalization.
+        layer_id: Identifier for the layer.
+    """
     def __init__(self, out_filters, bn_axis, layer_id, **kwargs):
         super().__init__(**kwargs)
         # Define layer name
@@ -252,6 +313,18 @@ class ReduxBlock(tf.keras.layers.Layer):
 
 
 class StemBlock(tf.keras.layers.Layer):
+    """
+    Stem block for NoirNet.
+
+    This block is the initial layer of the NoirNet architecture and consists of a
+    convolution, batch normalization, and ReLU activation.
+
+    Args:
+        out_filters: Number of output filters.
+        kernel_size: Kernel size for the convolution.
+        bn_axis: Axis for batch normalization.
+        layer_name: Name of the layer.
+    """
     def __init__(self, out_filters, kernel_size, bn_axis, layer_name):
         super().__init__(name='')
 
@@ -268,6 +341,18 @@ class StemBlock(tf.keras.layers.Layer):
 
 
 class NoirNetV1(tf.keras.Model):
+    """
+    NoirNetV1 architecture.
+
+    This class defines the NoirNetV1 model, a custom CNN architecture with normal and reduction blocks.
+
+    Args:
+        num_classes: Number of output classes.
+        num_blocks: Number of blocks in the network.
+        num_filters: Number of filters in the initial block.
+        dropout_rate: Dropout rate for regularization.
+        bn_axis: Axis for batch normalization.
+    """
     def __init__(self, num_classes, num_blocks=None, num_filters=None,
                  dropout_rate=0.0, bn_axis=1, **kwargs):
         super().__init__(**kwargs)

@@ -158,3 +158,20 @@ def train():
                 current_test_acc = test_accuracy.result()
 
                 # Reset metrics every epoch
+                train_loss.reset_states()
+                test_loss.reset_states()
+                train_accuracy.reset_states()
+                test_accuracy.reset_states()
+
+    logging.info('Training finished')
+    logging.info('-' * 15)
+
+    logging.info('Final train accuracy: {}'.format(current_train_acc * 100))
+    logging.info('Final test accuracy: {}'.format(current_test_acc * 100))
+    logging.info('-' * 20)
+
+
+if __name__ == '__main__':
+    FLAGS = flags.FLAGS
+    define_app_flags()
+    app.run(main)
